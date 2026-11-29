@@ -8,7 +8,7 @@ Label: `specified` (rules), `implemented` (records and execution in `src/point.m
 probe { id, point, applies, summary, check }
 id       kebab-case, unique within a probe list
 point    one of: shape | behavior | consistency | operational
-applies  a subject name ('seed'), or '*' for a cross-family probe
+applies  a subject name ('seed'), or '*' for a cross-system probe
 summary  non-empty; what the probe guarantees when it passes
 check    a function: (subject, subjects) → { ok, message? } — deterministic code
 ```
@@ -22,7 +22,7 @@ consult `subjects`; only cross probes depend on more than their own.
 1. **The check is a function.** A probe record without a function is not a probe. Hooks in the tooling fabric established the shape rule; probes inherit it: checks are code the author wrote, deterministic, never prose, never a model call.
 2. **Fail closed on throw.** Executing a probe turns an exception into a failed result carrying the error's message, in full, for the report. A probe is never skipped because it threw, and a throw never becomes a pass.
 3. **One point each.** A probe names exactly one point. The multi-point discipline is that shape, behavior, consistency, and operational stay separate all the way to the report; a probe that "sort of" checks two points is two probes.
-4. **Dedicated subjects.** A named probe applies to exactly one subject. Cross-family questions — agreements between siblings — are `'*'` probes, and they declare themselves by their `applies`.
+4. **Dedicated subjects.** A named probe applies to exactly one subject. Cross-system questions — agreements between systems — are `'*'` probes, and they declare themselves by their `applies`.
 5. **Summaries state the guarantee.** "The forget bumps the epoch and fails stale projections closed" is a summary; "tests the memory" is not. A reader of the report should know what every pass certified.
 6. **A claim is probed from the version that made it.** A behavior a member added after its first release is held by a probe that names that version. Against a checkout whose `VERSION` is older, or that declares no `x.y.z` version, the probe is `unknown` and names both versions: probing a claim the subject never made would be a superset (see below). Against a checkout at or past that version the claim is held in full, and a subject that cannot honor it fails.
 
@@ -74,7 +74,7 @@ An `unknown` is declared with its reason, carried to the verdict math, and never
     headings itself.
 
   A checkout older than each version reads `unknown` for that probe. No existing
-  probe changed, and no sibling was loosened.
+  probe changed, and no other system was loosened.
 
 - `0.6.2` — probe fix for drosera `2.0.0`, which promotes a skill only through
   `review` and lists five lifecycle states. For a drosera checkout at `2.0.0` or

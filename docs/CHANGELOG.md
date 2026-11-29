@@ -1,6 +1,6 @@
 # Changelog
 
-Earlier contract and release history for `trellis` lives in the `Changes` sections of `docs/contracts/` (`grid.md`, `probes.md`), and dated observed family runs live in `docs/evidence/`.
+Earlier contract and release history for `trellis` lives in the `Changes` sections of `docs/contracts/` (`grid.md`, `probes.md`), and dated observed cross-system runs live in `docs/evidence/`.
 
 ## Unreleased
 

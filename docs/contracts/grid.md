@@ -12,12 +12,12 @@ probes     a list of probe records (see probes.md)
 results    one execution result per probe, in probe-list order
 bySubject  { name: { points: { point: { pass, fail, unknown } }, verdict } }
            plus the '*' rollup for cross probes under the subject '*'
-verdict    'pass' | 'fail' | 'unknown' — the overall family verdict
+verdict    'pass' | 'fail' | 'unknown' — the overall cross-system verdict
 ```
 
 ## Grid rules
 
-1. **Subjects are injected.** The grid receives the subject map; it never loads, imports, or infers a sibling. Where a subject map entry is `null`, the grid records the declared unknown rather than skipping the probes: absence is data, not an absence of data.
+1. **Subjects are injected.** The grid receives the subject map; it never loads, imports, or infers another system. Where a subject map entry is `null`, the grid records the declared unknown rather than skipping the probes: absence is data, not an absence of data.
 2. **Probes run in order, once each.** Deterministic input, deterministic grid output. A probe list with a duplicate id is rejected, not merged.
 3. **Results are frozen.** The report is built from frozen result records; rolling up never re-runs or re-weighs a check.
 
@@ -38,11 +38,11 @@ Two dishonest summaries are structurally impossible under this order:
 
 ## Per-subject and per-point rollup
 
-`bySubject` counts each point's pass, fail, and unknown for one subject, and gives that subject its own verdict under the same math. A cross probe (`applies: '*'`) belongs to the family, not to any one member: it rolls into the `'*'` bucket and into the overall verdict. The report therefore answers both questions honestly: "is the family holding," and "which member, at which point, is not."
+`bySubject` counts each point's pass, fail, and unknown for one subject, and gives that subject its own verdict under the same math. A cross probe (`applies: '*'`) belongs to all of the systems, not to any one member: it rolls into the `'*'` bucket and into the overall verdict. The report therefore answers both questions honestly: "are the systems holding," and "which system, at which point, is not."
 
 ## Operational points and the bundle runner
 
-The operational point's data enters through results the bundle runner records — in the shipped runner, the exit code of each present sibling's `npm test`, spawned from the sibling's checkout in the canonical layout. The grid accepts those results like any other; the runner prints the dated report and exits nonzero on any fail, so a warm-feeling human or a tool chain over the runner's output cannot mistake a fail for success. An absent checkout keeps its operational result `unknown`, with its reason, exactly as elsewhere.
+The operational point's data enters through results the bundle runner records — in the shipped runner, the exit code of each present system's `npm test`, spawned from that system's checkout in the canonical layout. The grid accepts those results like any other; the runner prints the dated report and exits nonzero on any fail, so a warm-feeling human or a tool chain over the runner's output cannot mistake a fail for success. An absent checkout keeps its operational result `unknown`, with its reason, exactly as elsewhere.
 
 ## What the grid never does
 

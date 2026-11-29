@@ -1,5 +1,5 @@
 // Trellis grid: run a probe list against injected subjects and roll the
-// results up per subject and per point. The grid never loads a sibling;
+// results up per subject and per point. The grid never loads another system;
 // absence is data, declared unknown.
 
 import { probeList, runProbe, runProbeAsync } from './point.mjs';
