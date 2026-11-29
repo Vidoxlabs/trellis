@@ -2,9 +2,9 @@
 
 ## What this is
 
-Trellis is the testing lattice of the public bloom agent family. It holds the contracts and modules for multi-point testing: shape (is the public surface what it claims), behavior (do the invariants hold under load-bearing calls), consistency (do the siblings agree where they claim to), and operational (do the test suites run green). A family of contract modules earns the word "operational" only through observed multi-point runs, and trellis is where those runs live.
+Trellis is the testing lattice of the public agent systems. It holds the contracts and modules for multi-point testing: shape (is the public surface what it claims), behavior (do the invariants hold under load-bearing calls), consistency (do the systems agree where they claim to), and operational (do the test suites run green). A set of contract modules earns the word "operational" only through observed multi-point runs, and trellis is where those runs live.
 
-This repository holds contracts first, and second a small, dependency-free reference module implementing the probe, grid, and verdict engine, plus a bundle runner that exercises the whole family when the canonical workspace layout is present. Nothing here is a hosted CI service.
+This repository holds contracts first, and second a small, dependency-free reference module implementing the probe, grid, and verdict engine, plus a bundle runner that exercises all of the module repositories when the canonical workspace layout is present. Nothing here is a hosted CI service.
 
 ## Claim labels
 
@@ -19,18 +19,18 @@ A label is a claim about this repository in its current state. When a label stop
 
 ## Progress honesty
 
-The reference modules are honest library implementations of probe, grid, and verdict rules, exercised by unit tests in this repository. The bundle runner is code in `scripts/` exercised against the canonical family workspace; statements about family health in `docs/evidence/` are dated observed runs, never standing claims of permanent health. Nothing in this repository is deployed online. Do not write docs, READMEs, or comments that imply it is.
+The reference modules are honest library implementations of probe, grid, and verdict rules, exercised by unit tests in this repository. The bundle runner is code in `scripts/` exercised against the canonical workspace; statements about system health in `docs/evidence/` are dated observed runs, never standing claims of permanent health. Nothing in this repository is deployed online. Do not write docs, READMEs, or comments that imply it is.
 
 ## Testing honesty rules
 
 These rules bind contributions to this repository and the code it accepts:
 
-- Pass, fail, unknown — those are the only verdicts, and a fail always outranks an unknown. An absent sibling checkout is declared unknown with its reason, never skipped silently and never counted as a pass.
+- Pass, fail, unknown — those are the only verdicts, and a fail always outranks an unknown. An absent system checkout is declared unknown with its reason, never skipped silently and never counted as a pass.
 - Probes fail closed. A check that throws is a failed probe, recorded with its error, never a skipped one.
 - Probes are deterministic code. A probe that needs a model to judge is not a probe; judgment belongs to reviewers, and trellis records what code observed.
-- The core never imports a sibling. Subjects are injected: the published library tests green with only this repository present, and cross-repo truth enters only through the bundle runner over the canonical layout.
-- Health claims are dated. "The family is operational" is a sentence about a run that happened, with its date and its point results kept in `docs/evidence/` — not a property the repositories somehow permanently hold.
-- Operational points read exit codes, not vibes: a sibling's suite runs, and the point records what its exit code said, with failures named.
+- The core never imports another system. Subjects are injected: the published library tests green with only this repository present, and cross-repo truth enters only through the bundle runner over the canonical layout.
+- Health claims are dated. "The systems are operational" is a sentence about a run that happened, with its date and its point results kept in `docs/evidence/` — not a property the repositories somehow permanently hold.
+- Operational points read exit codes, not vibes: another system's suite runs, and the point records what its exit code said, with failures named.
 
 ## Public safety
 
@@ -49,7 +49,7 @@ This repository probes the libraries from outside the call path. Seed is the flo
 
 Do not declare bloom or videsign probed. The engine's subjects are the module repositories.
 
-A consistency failure means two libraries disagree. Record it. Do not repair either library from this checkout. The repair is a later task in the repository that mirrors, after the repository that moved has its own tests green. This repository's `npm test` stays green when those siblings are absent.
+A consistency failure means two libraries disagree. Record it. Do not repair either library from this checkout. The repair is a later task in the repository that mirrors, after the repository that moved has its own tests green. This repository's `npm test` stays green when those other checkouts are absent.
 
 ## Where the other seven live
 
@@ -62,7 +62,7 @@ A consistency failure means two libraries disagree. Record it. Do not repair eit
 | Tool faces, skills, hooks, cookbooks | `drosera` |
 | Probes over those libraries | `trellis` (here) |
 | The team workspace a person opens | `bloom` |
-| Family documentation, synced from every public repository | `docs` |
+| Shared documentation, synced from every public repository | `docs` |
 
 ## Skills
 
@@ -70,7 +70,7 @@ This file is the working method. A probe is not a skill. A probe is deterministi
 
 ## Agents
 
-One working method lives here. Do not add a roster, and do not repair a sibling's code from this checkout. Record the verdict.
+One working method lives here. Do not add a roster, and do not repair another system's code from this checkout. Record the verdict.
 
 ## References
 
@@ -80,10 +80,10 @@ Read in this order: this file, `docs/charter.md`, `docs/architecture.md`, `docs/
 
 1. Read this file and the charter.
 2. Run `npm test`.
-3. Run `npm run family` only when the sibling checkouts are present. If they are absent, the operational point is unknown.
+3. Run `npm run family` only when the other system checkouts are present. If they are absent, the operational point is unknown.
 4. Change a verdict rule only together with the test that holds it.
 
-This recipe does not execute the siblings' tools.
+This recipe does not execute the other systems' tools.
 
 ## Research corpora
 

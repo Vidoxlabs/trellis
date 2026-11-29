@@ -1,6 +1,6 @@
 # Trellis interop
 
-How trellis meets the family. Every behavior attributed to a sibling below is sourced from that sibling's published repository; the default probes cite the contract each check holds. The core never imports a sibling — subjects are injected, and cross-repo truth enters only through the bundle runner over the canonical workspace layout.
+How trellis meets the other systems. Every behavior attributed to another system below is sourced from that system's published repository; the default probes cite the contract each check holds. The core never imports another system — subjects are injected, and cross-repo truth enters only through the bundle runner over the canonical workspace layout.
 
 ## seed — the grammar anchor
 
@@ -9,7 +9,7 @@ Probed on:
 - **shape** — the tool-id contract surface: `VERSION`, `parseToolId`, `formatToolId`, `isValidToolId`, `isWellFormedRegistryEntry`, `RESERVED_DOMAINS` all present; package discipline held.
 - **behavior** — grammar edges reject exactly as the contract says (vendor segments, infrastructure-like segments, unknown verbs, over-long IDs), valid IDs parse to their parts, and a registry entry validates or names its errors.
 - **behavior, from 0.2.0** — admission holds at intent: an attempt copies its objective's admission list, an intent naming a tool off it is refused, and an attempt with no list admits nothing. An entry with no rollback reads as `unsupported`, and a registry whose compensating tool is not registered names it.
-- **consistency** — the reserved domains still hold the anchors the family leans on: the memory domain and the context domain. Siblings' interop docs point here; the point holds the promise.
+- **consistency** — the reserved domains still hold the shared anchors: the memory domain and the context domain. Other systems' interop docs point here; the point holds the promise.
 
 ## capillary — declared packets
 
@@ -47,7 +47,7 @@ Probed on:
 - **behavior, from 0.2.0** — every pack revalidates its entries: a frozen object that is not a valid face, skill, hook, or recipe is refused.
 - **behavior, from 0.3.0** — a skill name with a vendor word is refused, whole words only, and protocol words stay allowed.
 
-## Cross-family — where the siblings agree
+## Cross-system — where the systems agree
 
 - **Grammar mirror agreement** — drosera mirrors seed's tool-id grammar locally, by doctrine; the cross probe feeds both parsers the same corpus of valid and invalid IDs and passes only when they accept and reject identically. Either checkout absent: declared unknown — agreement is a two-member property, and it is not observed by wishing.
 - **Vendor list agreement** — drosera's `VENDOR_NAMES` claims to be the vendor half of seed's forbidden segments. The cross probe tries a corpus: the vendor words both contracts name, drosera's own list, candidate vendor words neither lists, and seed's protocol words. Every word drosera refuses in a skill name must be a segment seed refuses; every corpus word seed refuses that drosera allows must be a protocol word; and drosera must allow the protocol words. Seed does not export its list, so a vendor seed adds outside the corpus is not seen. Either checkout absent, or drosera older than 0.3.0: declared unknown.
@@ -57,9 +57,9 @@ Probed on:
 
 A probe marked "from" a version is held only against a checkout at or past it. An older checkout reads `unknown` for that probe, with both versions named, rather than failing a claim it never made or passing one nobody checked. The rule is in `docs/contracts/probes.md`.
 
-## The family members not probed here
+## Systems not probed here
 
-Bloom, the family's team workspace, and videsign, the design canon, are not subjects of the engine: the engine probes module repositories with exported surfaces, and each of those carries its own contract discipline in its own home. Their absence from the grid is a boundary, not a judgment, and this section names it so a future change would be a decision, not an accident.
+Bloom, the team workspace, and videsign, the design canon, are not subjects of the engine: the engine probes module repositories with exported surfaces, and each of those carries its own contract discipline in its own home. Their absence from the grid is a boundary, not a judgment, and this section names it so a future change would be a decision, not an accident.
 
 ## Evidence
 

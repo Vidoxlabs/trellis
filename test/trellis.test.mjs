@@ -1,4 +1,4 @@
-// Trellis engine tests. The core never imports a sibling; fixtures stand in
+// Trellis engine tests. The core never imports another system; fixtures stand in
 // as subjects with real shapes, and the verdict math is checked on the record.
 
 import test from 'node:test';
@@ -251,7 +251,7 @@ test('the default probe lists cover each member from at least two in-process poi
   }
 });
 
-test('the family members list is exactly the five module repos', () => {
+test('the module members list is exactly the five module repos', () => {
   assert.deepEqual([...FAMILY_MEMBERS].sort(), ['aestivation', 'capillary', 'drosera', 'myosotis', 'seed']);
 });
 
