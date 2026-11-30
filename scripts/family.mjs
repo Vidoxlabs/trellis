@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// Trellis bundle runner: wire the multi-point grid to the canonical family
-// workspace — siblings as sibling checkouts beside this one (or pointed at by
-// TRELLIS_FAMILY_ROOT). Loads each present member, runs the default probes,
+// Trellis bundle runner: wire the multi-point grid to the canonical
+// workspace — checkouts beside this one (or pointed at by
+// TRELLIS_FAMILY_ROOT). Loads each present system, runs the default probes,
 // spawns each present member's npm test for the operational point, prints the
 // dated report, exits nonzero on any fail. Absent members are declared
 // unknown; absence is data.
@@ -28,7 +28,7 @@ const absent = [];
 for (const member of FAMILY_MEMBERS) {
   const entry = path.join(familyRoot, member, 'src', 'index.mjs');
   try {
-    // Dynamic import of the sibling's entry; the engine itself stays pure.
+    // Dynamic import of the subject's entry; the engine itself stays pure.
     const namespace = await import(`file://${entry}`);
     let pkg = null;
     try {
@@ -77,14 +77,14 @@ const grid = await familyGridAsync({
 });
 
 const runDate = new Date().toISOString().slice(0, 10);
-console.log(`trellis family grid — observed run ${runDate}`);
-console.log(`family root: ${familyRoot === path.resolve(here, '..', '..') ? 'canonical workspace layout' : familyRoot}`);
+console.log(`trellis cross-system grid — observed run ${runDate}`);
+console.log(`workspace root: ${familyRoot === path.resolve(here, '..', '..') ? 'canonical workspace layout' : familyRoot}`);
 console.log('');
 const pointOrder = ['shape', 'behavior', 'consistency', 'operational'];
 for (const member of [...FAMILY_MEMBERS, '*']) {
   const bucket = grid.bySubject[member];
   if (!bucket) continue;
-  const label = member === '*' ? 'cross-family' : member;
+  const label = member === '*' ? 'cross-system' : member;
   const cells = pointOrder.map((point) => {
     const cell = bucket.points[point];
     if (cell.pass + cell.fail + cell.unknown === 0) return '-';
@@ -106,5 +106,5 @@ if (absent.length > 0) {
   console.log(`absent checkouts (declared unknown): ${absent.join(', ')}`);
 }
 console.log('');
-console.log(`family verdict: ${grid.verdict}`);
+console.log(`overall verdict: ${grid.verdict}`);
 process.exit(grid.verdict === 'pass' ? 0 : grid.verdict === 'fail' ? 1 : 2);

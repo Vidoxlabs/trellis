@@ -20,16 +20,16 @@ export const VERSION = '0.8.0';
 export function about() {
   const lines = [
     `trellis ${VERSION}`,
-    'the testing lattice: multi-point probes over the family',
+    'the testing lattice: multi-point probes over the systems',
     '',
     'modules:',
     '  point    the four test points and the probe record, fail closed',
     '  score    verdict math: fail > unknown > pass, nothing silently passed',
     '  grid     the multi-point grid over injected subjects',
-    '  probes   the default probe lists for each family member and the cross probes',
+    '  probes   the default probe lists for each system and the cross probes',
     '',
     'points: shape, behavior, consistency, operational',
-    'the core never imports a sibling; subjects are injected',
+    'the core never imports another system; subjects are injected',
     'health claims are dated runs kept in docs/evidence/',
   ];
   return lines.join('\n');

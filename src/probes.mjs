@@ -1,5 +1,5 @@
-// Trellis default probe lists: what each family member is probed on, from
-// four points. The core never imports a sibling; each check receives its
+// Trellis default probe lists: what each system is probed on, from
+// four points. The core never imports another system; each check receives its
 // subject through injection (namespace + parsed package.json). Probes cite
 // the contract they hold; summaries state the guarantee.
 
@@ -246,11 +246,11 @@ export const seedProbes = Object.freeze([
     id: 'seed-reserved-domains-anchor',
     point: 'consistency',
     applies: 'seed',
-    summary: 'The reserved domains still hold the family anchors: the memory domain and the context domain.',
+    summary: 'The reserved domains still hold the shared anchors: the memory domain and the context domain.',
     check: ({ namespace }) => {
       for (const domain of ['memory', 'context']) {
         if (!namespace.RESERVED_DOMAINS.has(domain)) {
-          return { ok: false, message: `reserved domain "${domain}" is gone; the family leans on it` };
+          return { ok: false, message: `reserved domain "${domain}" is gone; other systems lean on it` };
         }
       }
       return { ok: true, message: 'memory and context domains are reserved' };
@@ -1532,7 +1532,7 @@ export const droseraProbes = Object.freeze([
   }),
 ]);
 
-// Cross-family probes: agreements between siblings, declared by applies '*'.
+// Cross-system probes: agreements between systems, declared by applies '*'.
 export const crossProbes = Object.freeze([
   probe({
     id: 'grammar-mirror-agreement',
